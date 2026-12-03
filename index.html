@@ -68,6 +68,14 @@ ul { list-style: none; }
 @keyframes enter-home { from { opacity: 0; transform: translateY(-16px); } }
 .works, .bio { animation: enter-home .6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .works, .bio { animation: none; } }
+/* PC: 사진 목록이 위로 계속 흘러가는 루프 (드래그·휠로 직접 이동 가능) */
+@media (min-width: 761px) {
+  .works { position: fixed; top: 0; bottom: 0; right: 30px; margin: 0; padding: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+  .works.dragging { cursor: grabbing; }
+  .works .track { padding-top: 24px; will-change: transform; }
+  .works img { -webkit-user-drag: none; }
+}
+@media (max-width: 760px) { .works .clone { display: none; } }
 </style>
 </head>
 <body>
@@ -129,5 +137,53 @@ ul { list-style: none; }
   <a href="purple-shroud.html"><img src="images/purple-shroud-1.webp" alt="Purple Shroud with Dry Roots"><span>Purple Shroud with Dry Roots</span></a>
   <a href="mcqueen-26ss.html"><img src="images/mcqueen-26ss-1.webp" alt="instinct and order for McQueen 26 Spring Summer"><span>instinct and order for McQueen 26 Spring Summer</span></a>
 </main>
+<script>
+// 메인 사진 루프: 원본 목록을 한 번 복제해 이어 붙이고, 한 바퀴(L) 넘으면 되감아 끊김 없이 반복
+(() => {
+  const box = document.querySelector('.works');
+  const track = document.createElement('div');
+  track.className = 'track';
+  track.append(...box.children);
+  const originals = [...track.children];
+  originals.forEach(a => {
+    const c = a.cloneNode(true);
+    c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+    track.append(c);
+  });
+  box.append(track);
+
+  const pc = matchMedia('(min-width: 761px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const SPEED = 30; // px/초
+  let y = 0, last = performance.now(), drag = null, moved = false;
+
+  function frame(now) {
+    const dt = (now - last) / 1000; last = now;
+    if (!pc.matches) { track.style.transform = ''; return requestAnimationFrame(frame); }
+    const L = track.querySelector('.clone').offsetTop - originals[0].offsetTop;
+    if (!drag && !still.matches) y -= SPEED * dt;
+    if (L > 0) y = ((y % L) - L) % L; // 항상 (-L, 0] 범위
+    track.style.transform = `translateY(${y}px)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  box.addEventListener('pointerdown', e => {
+    if (!pc.matches || e.button !== 0) return;
+    drag = { sy: e.clientY, y0: y }; moved = false;
+    box.classList.add('dragging');
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const d = e.clientY - drag.sy;
+    if (Math.abs(d) > 5) moved = true;
+    y = drag.y0 + d;
+  });
+  addEventListener('pointerup', () => { drag = null; box.classList.remove('dragging'); });
+  // 드래그한 뒤에는 작품으로 이동하지 않음
+  box.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  box.addEventListener('wheel', e => { if (pc.matches) { y -= e.deltaY; e.preventDefault(); } }, { passive: false });
+})();
+</script>
 </body>
 </html>
