@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Module Cubes #16 (2026) | Andy Hwang</title>
+<title>Module cubes (16) Inspired by Sol LeWitt (2026) | Andy Hwang</title>
 <style>
 /* 한글만 Pretendard Medium, 나머지(영문)는 Helvetica Bold */
 @font-face {
@@ -62,8 +62,12 @@ ul { list-style: none; }
 .photo { margin-top: 20px; width: min(467px, 49.75vw - 30px) !important; }
 .photo:first-child { margin: 0 0 20px; }
 .label { font-size: 13px; }
+.label.section { margin-top: 40px; }
 .col a { color: #999; transition: color .2s; }
 .col a:hover { color: #000; }
+.desc { width: min(467px, 49.75vw - 30px); margin: 12px 0 40px; font-size: 12px; line-height: 1.6; word-break: keep-all; }
+.desc p + p { margin-top: 10px; }
+@media (max-width: 760px) { .desc { width: auto; } }
 </style>
 </head>
 <body>
@@ -72,11 +76,15 @@ ul { list-style: none; }
 
 <nav class="index">
   <div class="col col1">
-    <p class="label">WORK</p>
+    <p class="label">WORKS</p>
     <ul>
       <li><a href="module-9.html">Module 9 / 2026</a></li>
-      <li><a href="module-cubes-16.html">Module Cubes #16 / 2026</a></li>
+      <li><a href="module-cubes-16.html">Module cubes (16) Inspired by Sol LeWitt / 2026</a></li>
       <!-- 새 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
+    </ul>
+    <p class="label section">WORDS</p>
+    <ul>
+      <!-- WORDS 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
     </ul>
   </div>
 
@@ -105,16 +113,24 @@ ul { list-style: none; }
 
 <section class="info">
   <div class="ko">
-    <p>〈Module Cubes #16〉 2026</p>
+    <p>〈Module cubes (16) Inspired by Sol LeWitt〉 2026</p>
     <p class="gray">엽란, 스티로폼 큐브<br>1 cube = 15×15 cm</p>
   </div>
-  <p>Module Cubes #16</p>
+  <p>Module cubes (16) Inspired by Sol LeWitt</p>
   <p class="gray">Aspidistra leaves, Styrofoam cubes<br>1 cube = 15×15 cm</p>
 </section>
 
 <main class="images" style="padding-top:24px">
-  <img class="photo" src="images/module-cubes-16.jpg" alt="Module Cubes #16 — 16 configurations of green leaf-wrapped cubes">
-  <img class="photo" src="images/module-cubes-16-2.webp" alt="Module Cubes #16 — cube configuration diagram">
+  <img class="photo" src="images/module-cubes-16.jpg" alt="Module cubes (16) Inspired by Sol LeWitt — 16 configurations of green leaf-wrapped cubes">
+  <div class="desc">
+    <p>자연 그대로의 유기적 형태를 지닌 엽란을 정교하게 절단 및 재조합하여<br>기하학적 최소 단위인 '큐브(Cube)'로 해체·재구성한 실험적 아트워크입니다.</p>
+    <p>유기체로서의 식물이 가진 곡선과 선입견을 깨고, 정방형의 3차원 입체 구조로 변형시킨 뒤 이를 모듈화했습니다. 하나의 작은 큐브가 결합하고 확산함에 따라 16가지의 서로 다른 고유 구조로 진화하는 과정을 추상적으로 시각화하여, 식물 소재가 가질 수 있는 기하학적 확장성과 그래픽적 가능성을 실험했습니다.</p>
+  </div>
+  <img class="photo" src="images/module-cubes-16-2.webp" alt="Module cubes (16) Inspired by Sol LeWitt — cube configuration diagram">
+  <div class="desc">
+    <p>An experimental artwork in which aspidistra leaves, with their natural organic forms, are precisely cut and recombined, deconstructing and reconstructing them into the 'cube', the smallest geometric unit.</p>
+    <p>Breaking away from the curves of the plant as a living organism, and from our preconceptions of it, the leaves were transformed into square three-dimensional structures and then modularized. By abstractly visualizing how a single small cube combines and spreads, evolving into 16 distinct structures, the work explores the geometric expandability and graphic potential of plant material.</p>
+  </div>
 </main>
 </body>
 </html>
