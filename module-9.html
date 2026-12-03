@@ -50,7 +50,7 @@ ul { list-style: none; }
 
 @media (max-width: 760px) {
   .info { margin: 0; padding: 16px; }
-  .grid, .photo { width: 100% !important; }
+  .images .grid, .images .photo { width: 100% !important; }
   .index, .col, .menu, .foot { position: static; }
   .index { padding: 104px 16px 0; }
   .tagline { position: absolute; top: 60px; left: 16px; right: 16px; }
@@ -58,12 +58,6 @@ ul { list-style: none; }
   .menu { margin: 24px 0; }
   .name { position: absolute; left: 16px; right: auto; font-size: 32px; }
   .images { margin: 0; width: auto; padding: 16px; }
-  .info { margin-left: 50.25%; padding-top: 125px; font-size: 14px; position: relative; z-index: 1; }
-.info p + p, .info .ko + p { margin-top: 20px; }
-.info > .gray { font-weight: 400; }
-.info .gray { color: #636363; }
-.info .ko .gray { font-weight: 500; }
-.images img { width: 100%; display: block; margin-bottom: 20px; }
 }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(467px, 49.75vw - 30px); }
 .grid img { margin: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; }
