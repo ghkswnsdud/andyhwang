@@ -64,6 +64,10 @@ ul { list-style: none; }
 .label.section { margin-top: 40px; }
 .col a { color: #999; transition: color .2s; }
 .col a:hover { color: #000; }
+/* 메인 복귀: 위에서 살짝 내려옴 (ease-out) */
+@keyframes enter-home { from { opacity: 0; transform: translateY(-16px); } }
+.works, .bio { animation: enter-home .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .works, .bio { animation: none; } }
 </style>
 </head>
 <body>

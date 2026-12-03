@@ -68,6 +68,10 @@ ul { list-style: none; }
 .desc { width: min(467px, 49.75vw - 30px); margin: 12px 0 40px; font-size: 12px; line-height: 1.6; word-break: keep-all; }
 .desc p + p { margin-top: 10px; }
 @media (max-width: 760px) { .desc { width: auto; } }
+/* 작품 페이지 진입: 아래에서 살짝 올라옴 (ease-in) */
+@keyframes enter-work { from { opacity: 0; transform: translateY(16px); } }
+.info, .images { animation: enter-work .6s ease-in both; }
+@media (prefers-reduced-motion: reduce) { .info, .images { animation: none; } }
 </style>
 </head>
 <body>
