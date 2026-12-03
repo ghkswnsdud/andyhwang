@@ -24,18 +24,19 @@ a { color: inherit; }
 ul { list-style: none; }
 
 .name {
-  position: fixed; top: 16px; right: 34px; z-index: 3;
+  position: fixed; top: 16px; left: 23px; z-index: 3;
   font-size: 40px; letter-spacing: -0.02em; text-decoration: none;
 }
+.tagline { position: fixed; top: 72px; left: 23px; z-index: 3; font-size: 13px; }
 .index { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 .index a { pointer-events: auto; }
-.col { position: absolute; top: 24px; }
+.col { position: absolute; top: 215px; }
 .col1 { left: 23px; }
-.col2 { left: 219px; top: 27px; }
+.col2 { left: 219px; }
 .cats { margin-bottom: 47px; }
 .col ul + ul { margin-top: 13px; }
-.menu { position: absolute; left: 23px; bottom: 80px; font-size: 13px; line-height: 1.2; }
-.foot { position: absolute; left: 25px; right: 30px; bottom: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #777; font-weight: 400; }
+.menu { position: absolute; left: 23px; top: 128px; font-size: 13px; line-height: 1.2; }
+.foot { position: absolute; left: auto; right: 30px; bottom: 0; padding-bottom: 9px; display: flex; flex-direction: column; align-items: flex-end; font-size: 10px; color: #777; font-weight: 400; }
 .foot span { display: flex; align-items: center; gap: 9px; }
 
 .images { margin-left: 50.25%; width: 700px; padding: 96px 0 20px; position: relative; z-index: 1; }
@@ -43,66 +44,68 @@ ul { list-style: none; }
 
 @media (max-width: 760px) {
   .index, .col, .menu, .foot { position: static; }
-  .index { padding: 80px 16px 0; }
+  .index { padding: 104px 16px 0; }
+  .tagline { position: absolute; top: 60px; left: 16px; right: 16px; }
   .col { margin-bottom: 24px; }
   .menu { margin: 24px 0; }
   .name { position: absolute; left: 16px; right: auto; font-size: 32px; }
   .images { margin: 0; width: auto; padding: 16px; }
 }
+.works { width: min(467px, 49.75vw - 30px); margin: 0 30px 0 auto; padding: 24px 0 220px; position: relative; z-index: 1; }
+.works a { display: block; margin-bottom: 40px; text-decoration: none; }
+.works img { width: 100%; display: block; }
+.works span { display: block; margin-top: 8px; text-align: center; font-size: 10px; font-weight: 400; color: #777; }
+@media (max-width: 760px) { .works { width: auto; margin: 0 16px; padding: 16px 0; } }
+.bio { max-width: 600px; word-break: keep-all; margin-bottom: 20px; text-align: right; color: #000; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.bio p + p { margin-top: 10px; }
+@media (max-width: 760px) { .bio { text-align: left; max-width: none; } .foot { align-items: flex-start; } }
 </style>
 </head>
 <body>
 <a class="name" href="index.html">ANDY HWANG</a>
+<p class="tagline">Crafting Distinct Visuals Across Spatial Floral Design and Graphic Arts.</p>
 
 <nav class="index">
   <div class="col col1">
-    <ul class="cats">
-      <li>(A) ARTWORK</li>
-      <li>(F) FURNITURE</li>
-    </ul>
     <ul>
-      <li><a href="module-9.html">(A) Module 9 / 2026</a></li>
-      <li><a href="module-cubes-16.html">(A) Module Cubes #16 / 2026</a></li>
-      <!-- (A) 새 항목은 여기에 추가: <li><a href="페이지.html">(A) 제목 / 연도</a></li> -->
+      <li><a href="module-9.html">Module 9 / 2026</a></li>
+      <li><a href="module-cubes-16.html">Module Cubes #16 / 2026</a></li>
+      <!-- 새 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
     </ul>
   </div>
 
   <div class="col col2">
-    <ul class="cats">
-      <li>(SE) SOLO EXHIBITION</li>
-      <li>(GE) GROUP EXHIBITION</li>
-      <li>(C) COMMERCIAL</li>
+    <ul>
+      <!-- 새 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
     </ul>
     <ul>
-      <!-- (SE) 새 항목은 여기에 추가: <li><a href="페이지.html">(SE) 제목 / 연도</a></li> -->
+      <!-- 새 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
     </ul>
     <ul>
-      <!-- (GE) 새 항목은 여기에 추가: <li><a href="페이지.html">(GE) 제목 / 연도</a></li> -->
-    </ul>
-    <ul>
-      <!-- (C) 새 항목은 여기에 추가: <li><a href="페이지.html">(C) 제목 / 연도</a></li> -->
+      <!-- 새 항목은 여기에 추가: <li><a href="페이지.html">제목 / 연도</a></li> -->
     </ul>
   </div>
 
   <ul class="menu">
-    <li><a href="#">CV</a></li>
-    <li><a href="#">CONTACT</a></li>
-    <li><a href="#">PRESS</a></li>
-    <li><a href="#">TEXT</a></li>
+    <li>CONTACT</li>
+    <li><a href="https://www.instagram.com/andyhwg/" target="_blank" rel="noopener">@andyhwg</a></li>
+    <li><a href="mailto:andyhwang6624@gmail.com">andyhwang6624@gmail.com</a></li>
   </ul>
 
   <div class="foot">
-    <span>
-      <a href="https://www.instagram.com/andyhwg/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;text-decoration:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seoul, Korea</a>
-    </span>
+    <div class="bio">
+      <p>실물 공간을 채우는 플라워 연출력과 브랜딩·포스터 등 그래픽 디자인 기획력을 두루 갖추어,<br>아날로그와 디지털을 아우르는 독보적인 비주얼을 기획하는 디자이너 황준영입니다.</p>
+      <p>I'm Andy Hwang, a designer who creates distinctive visuals across analog and digital, combining floral direction that fills real spaces with graphic design planning for branding, posters and more.</p>
+    </div>
     <span>Copyright © 2026 Andy Hwang. All rights reserved.</span>
   </div>
 </nav>
 
-<!-- 메인 이미지: 최신 작품을 맨 위에 추가 (이전 작품은 아래로 밀림)
-     형식: <a href="페이지.html"><img src="images/파일.jpg" alt="작품명"></a> -->
-<main class="images">
-  <a href="module-cubes-16.html"><img src="images/module-cubes-16.jpg" alt="Module Cubes #16"></a>
+<!-- 작품 대표 사진: 최신 작품을 맨 위에 추가
+     형식: <a href="페이지.html"><img src="images/파일.jpg" alt="제목"><span>제목</span></a> -->
+<main class="works">
+  <a href="module-9.html"><img src="images/module-9-main.webp" alt="Module 9"><span>Module 9</span></a>
+  <a href="module-cubes-16.html"><img src="images/module-cubes-16.jpg" alt="Module Cubes #16"><span>Module Cubes #16</span></a>
 </main>
 </body>
 </html>
